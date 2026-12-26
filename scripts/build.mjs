@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * KONSENXIA multi-page static site generator (Node ESM, zero deps).
- * Reads EN content from ../../_content/en/konsenxia/ and locales from ../locales/,
+ * Reads EN content from ../content/en/ and locales from ../locales/,
  * renders Clinical Noir pages into ../public/ + sitemap/robots/llms/manifest.
  * Root / = EN (x-default); /{locale}/ for the other 18 locales (ar = RTL).
  */
@@ -11,8 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const WORKSPACE = path.resolve(ROOT, '..');
-const CONTENT_DIR = path.join(WORKSPACE, '_content', 'en', 'konsenxia');
+const CONTENT_DIR = path.join(ROOT, 'content', 'en');
 const LOCALES_DIR = path.join(ROOT, 'locales');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const ASSETS_SRC = __dirname;
@@ -1055,7 +1054,7 @@ function collectText(obj, out = [], key = '') {
 function buildLlmsFull(enBundle, content) {
   const parts = [
     `${BRAND} — full site content (EN, source of truth)`,
-    `Source: _content/en/konsenxia/ · Generated ${new Date().toISOString().slice(0, 10)}`,
+    `Source: content/en/ · Generated ${new Date().toISOString().slice(0, 10)}`,
     '',
     'HEALTHCARE CLAIM BOUNDARIES: not medical advice; not certification claims; status labels are architecture/roadmap unless a lab source exists; "designed for" ≠ "certified".',
     ''
